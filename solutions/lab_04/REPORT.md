@@ -51,12 +51,65 @@ physical extent:  PE Size               4.00 MiB
 <img width="1001" height="353" alt="image" src="https://github.com/user-attachments/assets/e2eeb189-da5f-4c3b-b384-74e535e77bbe" />
 
 4.5
-
+<img width="1331" height="486" alt="image" src="https://github.com/user-attachments/assets/a99b42f6-b1b8-4807-9643-2268b4ab185f" />
 
 4.6
+<img width="1362" height="751" alt="image" src="https://github.com/user-attachments/assets/6dc15a84-e4e1-47d3-b488-3e13949e9296" />
+
 
 4.7
 
 4.8
+<img width="1404" height="447" alt="image" src="https://github.com/user-attachments/assets/e44f235b-6855-487a-b16b-74bd19f9b25b" />
+
+  <img width="1317" height="334" alt="image" src="https://github.com/user-attachments/assets/759e6ae1-24a6-4344-905e-5392cc9fe122" />
+
+
+размер тома увеличился на 1Гб
 
 4.9
+<img width="737" height="117" alt="image" src="https://github.com/user-attachments/assets/81e7ca66-9f73-445c-b41b-a9cce2f3a799" />
+
+### 5
+
+5.1
+<img width="922" height="459" alt="image" src="https://github.com/user-attachments/assets/d9a4f88d-67bd-43f4-835a-e8e0c5011458" />
+
+
+5.2
+
+5.3
+двойной вывод из-за проверки монтирования томов
+
+6
+
+А
+6.A.3
+убрали диск6 добавили диск6
+<img width="1122" height="624" alt="image" src="https://github.com/user-attachments/assets/5a2fcce6-4f53-44e1-bd24-a1fb0d3e3040" />
+
+6.A.7
+<img width="843" height="508" alt="image" src="https://github.com/user-attachments/assets/c6eed39b-b58c-4f94-8b3d-b1370cc484be" />
+
+6.А.8
+<img width="1400" height="732" alt="image" src="https://github.com/user-attachments/assets/ab86081e-893a-4cd0-a61e-3035d128c040" />
+
+6.A.9
+
+```
+21:29:03 root ~ $ lvs -a -o name,copy_percent,devices gr03
+File descriptor 25 (/home/myuser/.vscode-server/data/logs/20261205T211242/remoteagent.log) leaked on lvs invocation. Parent PID 1201: -bash
+File descriptor 26 (/home/myuser/.vscode-server/data/logs/20261205T211242/remoteTelemetry.log) leaked on lvs invocation. Parent PID 1201: -bash
+File descriptor 29 (/home/myuser/.vscode-server/data/logs/20261205T211242/mcpGateway.log) leaked on lvs invocation. Parent PID 1201: -bash
+  LV                   Cpy%Sync Devices                                    
+  lv_mirror            100.00   lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  [lv_mirror_rimage_0]          /dev/sdf1(1)                               
+  [lv_mirror_rimage_1]          /dev/sdg1(1)                               
+  [lv_mirror_rmeta_0]           /dev/sdf1(0)                               
+  [lv_mirror_rmeta_1]           /dev/sdg1(0)     
+```
+
+
+Б
+
+
