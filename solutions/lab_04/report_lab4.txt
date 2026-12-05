@@ -1,0 +1,836 @@
+Lab 4. REPORT
+
+part 1
+step 1.2
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda      8:0    0   80G  0 disk 
+├─sda1   8:1    0   79G  0 part /
+├─sda2   8:2    0    1K  0 part 
+└─sda5   8:5    0 1022M  0 part [SWAP]
+sdb      8:16   0    2G  0 disk 
+sr0     11:0    1 1024M  1 rom  
+512
+4194304
+
+step 1.3
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda      8:0    0   80G  0 disk 
+├─sda1   8:1    0   79G  0 part /
+├─sda2   8:2    0    1K  0 part 
+└─sda5   8:5    0 1022M  0 part [SWAP]
+sdb      8:16   0    2G  0 disk 
+└─sdb1   8:17   0    1G  0 part 
+sr0     11:0    1 1024M  1 rom  
+Disk /dev/sdb: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: A383DF86-404E-498F-9F44-77B2E11D14AC
+
+Device     Start     End Sectors Size Type
+/dev/sdb1   2048 2099199 2097152   1G Linux filesystem
+
+step 1.4
+/dev/sdb1: UUID="8d1fff46-46c4-41f6-963a-877fc9cfd117" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="c2a866f0-b10a-4d0a-b584-033a6835f7a1"
+TARGET     SOURCE    FSTYPE OPTIONS
+/mnt/disk1 /dev/sdb1 ext4   rw,relatime
+
+step 1.5
+Filesystem      Size  Used Avail Use% Mounted on
+udev            463M     0  463M   0% /dev
+tmpfs            97M  620K   97M   1% /run
+/dev/sda1        78G  5.0G   69G   7% /
+tmpfs           484M     0  484M   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+tmpfs           1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           484M     0  484M   0% /tmp
+tmpfs            97M  8.0K   97M   1% /run/user/1000
+tmpfs           1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs            97M  8.0K   97M   1% /run/user/0
+/dev/sdb1       974M  284K  906M   1% /mnt/disk1
+
+
+part 2
+/dev/sda1
+
+step 2.2
+Filesystem magic number:  0xEF53
+Filesystem state:         clean
+Inode count:              5177344
+Block count:              20709120
+Reserved block count:     1035456
+Free blocks:              18929238
+Free inodes:              5117998
+Last write time:          Fri Dec  4 21:59:00 2026
+Mount count:              27
+Block size:               4096
+
+step 2.3
+Filesystem      Inodes IUsed   IFree IUse% Mounted on
+/dev/sda1      5177344 59349 5117995    2% /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        78G  5.0G   69G   7% /
+
+step 2.4
+Block count:              262144
+Reserved block count:     13107
+Block size:               4096
+Reserved GDT blocks:      127
+Reserved blocks uid:      0 (user root)
+Reserved blocks gid:      0 (group root)
+Setting reserved blocks percentage to 1% (2621 blocks)
+Block count:              262144
+Reserved block count:     2621
+Block size:               4096
+Reserved GDT blocks:      127
+Reserved blocks uid:      0 (user root)
+Reserved blocks gid:      0 (group root)
+
+
+part 3
+step 3.1
+Disk /dev/sdb: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: A383DF86-404E-498F-9F44-77B2E11D14AC
+
+Device     Start     End Sectors Size Type
+/dev/sdb1   2048 2099199 2097152   1G Linux filesystem
+Filesystem      Size  Used Avail Use% Mounted on
+udev            463M     0  463M   0% /dev
+tmpfs            97M  624K   97M   1% /run
+/dev/sda1        78G  5.0G   69G   7% /
+tmpfs           484M     0  484M   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+tmpfs           1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs           484M     0  484M   0% /tmp
+tmpfs            97M  8.0K   97M   1% /run/user/1000
+tmpfs           1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs            97M  8.0K   97M   1% /run/user/0
+
+step 3.2
+after:
+Disk /dev/sdb: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: A383DF86-404E-498F-9F44-77B2E11D14AC
+
+Device     Start     End Sectors Size Type
+/dev/sdb1   2048 4192255 4190208   2G Linux filesystem
+
+step 3.3
+e2fsck 1.47.2 (1-Jan-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+/dev/sdb1: 13/65536 files (0.0% non-contiguous), 13020/262144 blocks
+
+step 3.4
+resize2fs 1.47.2 (1-Jan-2025)
+Resizing the filesystem on /dev/sdb1 to 523776 (4k) blocks.
+The filesystem on /dev/sdb1 is now 523776 (4k) blocks long.
+
+step 3.5
+message from part 1
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1       2.0G  284K  1.9G   1% /mnt/disk1
+
+
+part 4
+
+step 4.1
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda      8:0    0   80G  0 disk 
+├─sda1   8:1    0   79G  0 part /
+├─sda2   8:2    0    1K  0 part 
+└─sda5   8:5    0 1022M  0 part [SWAP]
+sdb      8:16   0    2G  0 disk 
+└─sdb1   8:17   0    2G  0 part 
+sdc      8:32   0    2G  0 disk 
+sdd      8:48   0    2G  0 disk 
+sde      8:64   0    2G  0 disk 
+sdf      8:80   0    2G  0 disk 
+sdg      8:96   0    2G  0 disk 
+sdh      8:112  0    2G  0 disk 
+sdi      8:128  0    2G  0 disk 
+sr0     11:0    1 1024M  1 rom  
+
+step 4.2
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda      8:0    0   80G  0 disk 
+├─sda1   8:1    0   79G  0 part /
+├─sda2   8:2    0    1K  0 part 
+└─sda5   8:5    0 1022M  0 part [SWAP]
+sdb      8:16   0    2G  0 disk 
+└─sdb1   8:17   0    2G  0 part 
+sdc      8:32   0    2G  0 disk 
+└─sdc1   8:33   0    2G  0 part 
+sdd      8:48   0    2G  0 disk 
+sde      8:64   0    2G  0 disk 
+sdf      8:80   0    2G  0 disk 
+sdg      8:96   0    2G  0 disk 
+sdh      8:112  0    2G  0 disk 
+sdi      8:128  0    2G  0 disk 
+sr0     11:0    1 1024M  1 rom  
+Disk /dev/sda: 80 GiB, 85899345920 bytes, 167772160 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x6fad3a06
+
+Device     Boot     Start       End   Sectors  Size Id Type
+/dev/sda1  *         2048 165675007 165672960   79G 83 Linux
+/dev/sda2       165677054 167770111   2093058 1022M  f W95 Ext'd (LBA)
+/dev/sda5       165677056 167770111   2093056 1022M 82 Linux swap / Solaris
+
+
+Disk /dev/sdb: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: A383DF86-404E-498F-9F44-77B2E11D14AC
+
+Device     Start     End Sectors Size Type
+/dev/sdb1   2048 4192255 4190208   2G Linux filesystem
+
+
+Disk /dev/sdc: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 8BD964D3-BB9D-46DF-B05F-315DDA9E3469
+
+Device     Start     End Sectors Size Type
+/dev/sdc1   2048 4192255 4190208   2G Linux root (MIPS-32 LE)
+
+
+Disk /dev/sde: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/sdg: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/sdh: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/sdd: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/sdf: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+Disk /dev/sdi: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda      8:0    0   80G  0 disk 
+├─sda1   8:1    0   79G  0 part /
+├─sda2   8:2    0    1K  0 part 
+└─sda5   8:5    0 1022M  0 part [SWAP]
+sdb      8:16   0    2G  0 disk 
+└─sdb1   8:17   0    2G  0 part 
+sdc      8:32   0    2G  0 disk 
+└─sdc1   8:33   0    2G  0 part 
+sdd      8:48   0    2G  0 disk 
+└─sdd1   8:49   0    2G  0 part 
+sde      8:64   0    2G  0 disk 
+└─sde1   8:65   0    2G  0 part 
+sdf      8:80   0    2G  0 disk 
+└─sdf1   8:81   0    2G  0 part 
+sdg      8:96   0    2G  0 disk 
+└─sdg1   8:97   0    2G  0 part 
+sdh      8:112  0    2G  0 disk 
+└─sdh1   8:113  0    2G  0 part 
+sdi      8:128  0    2G  0 disk 
+└─sdi1   8:129  0    2G  0 part 
+sr0     11:0    1 1024M  1 rom  
+Disk /dev/sda: 80 GiB, 85899345920 bytes, 167772160 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x6fad3a06
+
+Device     Boot     Start       End   Sectors  Size Id Type
+/dev/sda1  *         2048 165675007 165672960   79G 83 Linux
+/dev/sda2       165677054 167770111   2093058 1022M  f W95 Ext'd (LBA)
+/dev/sda5       165677056 167770111   2093056 1022M 82 Linux swap / Solaris
+
+
+Disk /dev/sdb: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: A383DF86-404E-498F-9F44-77B2E11D14AC
+
+Device     Start     End Sectors Size Type
+/dev/sdb1   2048 4192255 4190208   2G Linux filesystem
+
+
+Disk /dev/sdc: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 8BD964D3-BB9D-46DF-B05F-315DDA9E3469
+
+Device     Start     End Sectors Size Type
+/dev/sdc1   2048 4192255 4190208   2G Linux root (MIPS-32 LE)
+
+
+Disk /dev/sde: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 15E112F6-EF58-446F-BB9F-0CB0D406884D
+
+Device     Start     End Sectors Size Type
+/dev/sde1   2048 4192255 4190208   2G Linux root (MIPS-32 LE)
+
+
+Disk /dev/sdg: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 5824BB7F-F8C1-42D0-8C80-3561E07C46A3
+
+Device     Start     End Sectors Size Type
+/dev/sdg1   2048 4192255 4190208   2G Linux root (MIPS-32 LE)
+
+
+Disk /dev/sdh: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: FFB939E1-B83B-457C-A91F-F70D03855045
+
+Device     Start     End Sectors Size Type
+/dev/sdh1   2048 4192255 4190208   2G Linux root (MIPS-32 LE)
+
+
+Disk /dev/sdd: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 34F2CA5C-BDFD-47B1-8723-DDA5ABC46E98
+
+Device     Start     End Sectors Size Type
+/dev/sdd1   2048 4192255 4190208   2G Linux root (MIPS-32 LE)
+
+
+Disk /dev/sdf: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 4E561910-F071-49ED-9775-2C8692283AB8
+
+Device     Start     End Sectors Size Type
+/dev/sdf1   2048 4192255 4190208   2G Linux root (MIPS-32 LE)
+
+
+Disk /dev/sdi: 2 GiB, 2147483648 bytes, 4194304 sectors
+Disk model: VBOX HARDDISK   
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: 64198CAF-06FB-429B-A0D1-51734289737E
+
+Device     Start     End Sectors Size Type
+/dev/sdi1   2048 4192255 4190208   2G Linux root (MIPS-32 LE)
+
+step 4.3
+  PV         VG Fmt  Attr PSize  PFree 
+  /dev/sdc1     lvm2 ---  <2.00g <2.00g
+  /dev/sdd1     lvm2 ---  <2.00g <2.00g
+  /dev/sde1     lvm2 ---  <2.00g <2.00g
+  /dev/sdf1     lvm2 ---  <2.00g <2.00g
+  /dev/sdg1     lvm2 ---  <2.00g <2.00g
+  /dev/sdh1     lvm2 ---  <2.00g <2.00g
+  /dev/sdi1     lvm2 ---  <2.00g <2.00g
+
+step 4.4
+  --- Volume group ---
+  VG Name               gr01
+  System ID             
+  Format                lvm2
+  Metadata Areas        2
+  Metadata Sequence No  2
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               0
+  Max PV                0
+  Cur PV                2
+  Act PV                2
+  VG Size               3.99 GiB
+  PE Size               4.00 MiB
+  Total PE              1022
+  Alloc PE / Size       768 / 3.00 GiB
+  Free  PE / Size       254 / 1016.00 MiB
+  VG UUID               oFEUvd-GCMF-5H7x-21Kc-GzGd-zNe8-Lr47uY
+   
+
+step 4.5
+  --- Volume group ---
+  VG Name               gr02
+  System ID             
+  Format                lvm2
+  Metadata Areas        2
+  Metadata Sequence No  2
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                2
+  Act PV                2
+  VG Size               3.99 GiB
+  PE Size               4.00 MiB
+  Total PE              1022
+  Alloc PE / Size       1022 / 3.99 GiB
+  Free  PE / Size       0 / 0   
+  VG UUID               iyt5vl-vnW8-jY77-R8eA-sqlK-vcu0-075zyY
+   
+
+step 4.6
+  --- Volume group ---
+  VG Name               gr03
+  System ID             
+  Format                lvm2
+  Metadata Areas        2
+  Metadata Sequence No  3
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                2
+  Act PV                2
+  VG Size               3.99 GiB
+  PE Size               4.00 MiB
+  Total PE              1022
+  Alloc PE / Size       514 / <2.01 GiB
+  Free  PE / Size       508 / 1.98 GiB
+  VG UUID               YQh8Jz-o81h-yUKG-U4k3-2bF1-ojRk-UFiJVE
+   
+
+step 4.7
+NAME                        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sda                           8:0    0   80G  0 disk 
+├─sda1                        8:1    0   79G  0 part /
+├─sda2                        8:2    0    1K  0 part 
+└─sda5                        8:5    0 1022M  0 part [SWAP]
+sdb                           8:16   0    2G  0 disk 
+└─sdb1                        8:17   0    2G  0 part 
+sdc                           8:32   0    2G  0 disk 
+└─sdc1                        8:33   0    2G  0 part 
+  └─gr01-lv_linear          254:0    0    3G  0 lvm  /mnt/vol1
+sdd                           8:48   0    2G  0 disk 
+└─sdd1                        8:49   0    2G  0 part 
+  └─gr01-lv_linear          254:0    0    3G  0 lvm  /mnt/vol1
+sde                           8:64   0    2G  0 disk 
+└─sde1                        8:65   0    2G  0 part 
+  └─gr02-lv_stripe          254:1    0    4G  0 lvm  /mnt/vol2
+sdf                           8:80   0    2G  0 disk 
+└─sdf1                        8:81   0    2G  0 part 
+  └─gr02-lv_stripe          254:1    0    4G  0 lvm  /mnt/vol2
+sdg                           8:96   0    2G  0 disk 
+└─sdg1                        8:97   0    2G  0 part 
+  ├─gr03-lv_mirror_rmeta_0  254:2    0    4M  0 lvm  
+  │ └─gr03-lv_mirror        254:6    0    1G  0 lvm  /mnt/vol3
+  └─gr03-lv_mirror_rimage_0 254:3    0    1G  0 lvm  
+    └─gr03-lv_mirror        254:6    0    1G  0 lvm  /mnt/vol3
+sdh                           8:112  0    2G  0 disk 
+└─sdh1                        8:113  0    2G  0 part 
+  ├─gr03-lv_mirror_rmeta_1  254:4    0    4M  0 lvm  
+  │ └─gr03-lv_mirror        254:6    0    1G  0 lvm  /mnt/vol3
+  └─gr03-lv_mirror_rimage_1 254:5    0    1G  0 lvm  
+    └─gr03-lv_mirror        254:6    0    1G  0 lvm  /mnt/vol3
+sdi                           8:128  0    2G  0 disk 
+└─sdi1                        8:129  0    2G  0 part 
+sr0                          11:0    1 1024M  1 rom  
+  --- Volume group ---
+  VG Name               gr02
+  System ID             
+  Format                lvm2
+  Metadata Areas        2
+  Metadata Sequence No  2
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                2
+  Act PV                2
+  VG Size               3.99 GiB
+  PE Size               4.00 MiB
+  Total PE              1022
+  Alloc PE / Size       1022 / 3.99 GiB
+  Free  PE / Size       0 / 0   
+  VG UUID               iyt5vl-vnW8-jY77-R8eA-sqlK-vcu0-075zyY
+   
+  --- Volume group ---
+  VG Name               gr01
+  System ID             
+  Format                lvm2
+  Metadata Areas        2
+  Metadata Sequence No  2
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                2
+  Act PV                2
+  VG Size               3.99 GiB
+  PE Size               4.00 MiB
+  Total PE              1022
+  Alloc PE / Size       768 / 3.00 GiB
+  Free  PE / Size       254 / 1016.00 MiB
+  VG UUID               oFEUvd-GCMF-5H7x-21Kc-GzGd-zNe8-Lr47uY
+   
+  --- Volume group ---
+  VG Name               gr03
+  System ID             
+  Format                lvm2
+  Metadata Areas        2
+  Metadata Sequence No  3
+  VG Access             read/write
+  VG Status             resizable
+  MAX LV                0
+  Cur LV                1
+  Open LV               1
+  Max PV                0
+  Cur PV                2
+  Act PV                2
+  VG Size               3.99 GiB
+  PE Size               4.00 MiB
+  Total PE              1022
+  Alloc PE / Size       514 / <2.01 GiB
+  Free  PE / Size       508 / 1.98 GiB
+  VG UUID               YQh8Jz-o81h-yUKG-U4k3-2bF1-ojRk-UFiJVE
+   
+  --- Logical volume ---
+  LV Path                /dev/gr02/lv_stripe
+  LV Name                lv_stripe
+  VG Name                gr02
+  LV UUID                ZsFl6W-KpEe-VZBA-H4rS-kSO3-VUlS-cepO5D
+  LV Write Access        read/write
+  LV Creation host, time debian-pc, 2026-12-05 13:23:08 +0300
+  LV Status              available
+  # open                 1
+  LV Size                3.99 GiB
+  Current LE             1022
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     512
+  Block device           254:1
+   
+  --- Logical volume ---
+  LV Path                /dev/gr01/lv_linear
+  LV Name                lv_linear
+  VG Name                gr01
+  LV UUID                Bp9tTK-r7M7-AKlt-t1FR-35Qf-F1O4-WDfPli
+  LV Write Access        read/write
+  LV Creation host, time debian-pc, 2026-12-05 00:23:56 +0300
+  LV Status              available
+  # open                 1
+  LV Size                3.00 GiB
+  Current LE             768
+  Segments               2
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     256
+  Block device           254:0
+   
+  --- Logical volume ---
+  LV Path                /dev/gr03/lv_mirror
+  LV Name                lv_mirror
+  VG Name                gr03
+  LV UUID                zB1FXJ-kozx-Hl3L-cElT-wcK5-jeeq-Yhikcg
+  LV Write Access        read/write
+  LV Creation host, time debian-pc, 2026-12-05 13:45:44 +0300
+  LV Status              available
+  # open                 1
+  LV Size                1.00 GiB
+  Current LE             256
+  Mirrored volumes       2
+  Segments               1
+  Allocation             inherit
+  Read ahead sectors     auto
+  - currently set to     256
+  Block device           254:6
+   
+Filesystem                 Type      Size  Used Avail Use% Mounted on
+udev                       devtmpfs  462M     0  462M   0% /dev
+tmpfs                      tmpfs      97M  696K   97M   1% /run
+/dev/sda1                  ext4       78G  5.1G   69G   7% /
+tmpfs                      tmpfs     484M     0  484M   0% /dev/shm
+tmpfs                      tmpfs     5.0M     0  5.0M   0% /run/lock
+tmpfs                      tmpfs     1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+tmpfs                      tmpfs     484M     0  484M   0% /tmp
+tmpfs                      tmpfs     1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs                      tmpfs      97M  8.0K   97M   1% /run/user/1000
+/dev/mapper/gr01-lv_linear ext4      2.9G  792K  2.8G   1% /mnt/vol1
+/dev/mapper/gr02-lv_stripe ext4      3.9G  1.1M  3.7G   1% /mnt/vol2
+/dev/mapper/gr03-lv_mirror ext4      974M  280K  906M   1% /mnt/vol3
+
+step 4.8
+NAME           MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS
+gr01-lv_linear 254:0    0   3G  0 lvm  /mnt/vol1
+  LV        VG   Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  lv_linear gr01 -wi-ao---- 3.00g                                                    
+Filesystem                  Size  Used Avail Use% Mounted on
+/dev/mapper/gr01-lv_linear  2.9G  792K  2.8G   1% /mnt/vol1
+NAME           MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS
+gr01-lv_linear 254:0    0   4G  0 lvm  /mnt/vol1
+  LV        VG   Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  lv_linear gr01 -wi-ao---- 4.00g                                                    
+Filesystem                  Size  Used Avail Use% Mounted on
+/dev/mapper/gr01-lv_linear  3.9G  792K  3.7G   1% /mnt/vol1
+  VG   #PV #LV #SN Attr   VSize  VFree 
+  gr01   3   1   0 wz--n- <5.99g <1.99g
+  gr02   2   1   0 wz--n-  3.99g     0 
+  gr03   2   1   0 wz--n-  3.99g  1.98g
+
+step 4.9
+
+
+part 5
+step 5.1
+/dev/gr01/lv_linear: UUID="9e98e1d8-db89-48f7-b66c-c461b7fe726e" BLOCK_SIZE="4096" TYPE="ext4"
+/dev/gr02/lv_stripe: UUID="ef244f11-a03c-41c9-9f04-c4e0fcd78df0" BLOCK_SIZE="4096" TYPE="ext4"
+/dev/gr03/lv_mirror: UUID="36c16432-902c-4f07-bf5f-6f515f63b2d3" BLOCK_SIZE="4096" TYPE="ext4"
+lrwxrwxrwx 1 root root 7 Dec  5 00:23 /dev/mapper//gr01-lv_linear -> ../dm-0
+lrwxrwxrwx 1 root root 7 Dec  5 13:23 /dev/mapper/gr02-lv_stripe -> ../dm-1
+lrwxrwxrwx 1 root root 7 Dec  5 13:45 /dev/mapper/gr03-lv_mirror -> ../dm-6
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# systemd generates mount units based on this file, see systemd.mount(5).
+# Please run 'systemctl daemon-reload' after making changes here.
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/sda1 during installation
+UUID=cc3c769a-aa8e-407a-999d-e8141c2f9c15 /               ext4    errors=remount-ro 0       1
+# swap was on /dev/sda5 during installation
+UUID=cdc3d859-1770-4849-ae90-cf062507de3d none            swap    sw              0       0
+/dev/sr0        /media/cdrom0   udf,iso9660 user,noauto     0       0
+/dev/mapper/gr01-lv_linear  /mnt/vol1  ext4  defaults,nofail  0  2
+/dev/mapper/gr02-lv_stripe  /mnt/vol2  ext4  defaults,nofail  0  2
+/dev/mapper/gr03-lv_mirror  /mnt/vol3  ext4  defaults,nofail  0  2
+
+step 5.2
+/media/cdrom0
+   [W] cannot detect on-disk filesystem type (No medium found)
+   [W] your fstab has been modified, but systemd still uses the old version;
+       use 'systemctl daemon-reload' to reload
+
+step 5.3
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol1 /dev/mapper/gr01-lv_linear ext4   rw,relatime
+/mnt/vol1 /dev/mapper/gr01-lv_linear ext4   rw,relatime
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol2 /dev/mapper/gr02-lv_stripe ext4   rw,relatime,stripe=32
+TARGET    SOURCE                     FSTYPE OPTIONS
+/mnt/vol3 /dev/mapper/gr03-lv_mirror ext4   rw,relatime
+Filesystem                  Size  Used Avail Use% Mounted on
+/dev/mapper/gr01-lv_linear  3.9G  796K  3.7G   1% /mnt/vol1
+/dev/mapper/gr02-lv_stripe  3.9G  1.1M  3.7G   1% /mnt/vol2
+/dev/mapper/gr03-lv_mirror  974M  280K  906M   1% /mnt/vol3
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# systemd generates mount units based on this file, see systemd.mount(5).
+# Please run 'systemctl daemon-reload' after making changes here.
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/sda1 during installation
+UUID=cc3c769a-aa8e-407a-999d-e8141c2f9c15 /               ext4    errors=remount-ro 0       1
+# swap was on /dev/sda5 during installation
+UUID=cdc3d859-1770-4849-ae90-cf062507de3d none            swap    sw              0       0
+/dev/sr0        /media/cdrom0   udf,iso9660 user,noauto     0       0
+/dev/mapper/gr01-lv_linear  /mnt/vol1  ext4  defaults,nofail  0  2
+/dev/mapper/gr02-lv_stripe  /mnt/vol2  ext4  defaults,nofail  0  2
+/dev/mapper/gr03-lv_mirror  /mnt/vol3  ext4  defaults,nofail  0  2
+
+
+part 6
+plot A
+Dec 06 00:08:53 debian-pc systemd[1]: Expecting device dev-mapper-gr03\x2dlv_mirror.device - /dev/mapper/gr03-lv_mirror...
+Dec 06 00:08:53 debian-pc lvm[311]:   WARNING: VG gr03 is missing PV dMup75-wXfr-buWq-x34i-t3md-fHYb-9sYjpz (last written to /dev/sdh1).
+Dec 06 00:08:55 debian-pc lvm[429]: PV /dev/sdf1 online, VG gr03 incomplete (need 1).
+Dec 05 21:10:22 debian-pc systemd[1]: dev-mapper-gr03\x2dlv_mirror.device: Job dev-mapper-gr03\x2dlv_mirror.device/start timed out.
+Dec 05 21:10:22 debian-pc systemd[1]: Timed out waiting for device dev-mapper-gr03\x2dlv_mirror.device - /dev/mapper/gr03-lv_mirror.
+Dec 05 21:10:22 debian-pc systemd[1]: Dependency failed for systemd-fsck@dev-mapper-gr03\x2dlv_mirror.service - File System Check on /dev/mapper/gr03-lv_mirror.
+Dec 05 21:10:22 debian-pc systemd[1]: systemd-fsck@dev-mapper-gr03\x2dlv_mirror.service: Job systemd-fsck@dev-mapper-gr03\x2dlv_mirror.service/start failed with result 'dependency'.
+Dec 05 21:10:22 debian-pc systemd[1]: dev-mapper-gr03\x2dlv_mirror.device: Job dev-mapper-gr03\x2dlv_mirror.device/start failed with result 'timeout'.
+[   14.304533] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[   14.309749] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[   14.338399] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[   14.339207] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[   14.359745] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[   14.365877] EXT4-fs (sdb1): re-mounted cc3c769a-aa8e-407a-999d-e8141c2f9c15 r/w.
+[   14.372519] systemd[1]: Finished lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling.
+[   14.423239] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[   14.440458] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+[   14.440608] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[   14.465565] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[   14.465633] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[   14.467627] systemd[1]: Started systemd-journald.service - Journal Service.
+[   14.694169] systemd-journald[318]: Received client request to flush runtime journal.
+[   14.711815] systemd-journald[318]: File /var/log/journal/ba63c604531a4208a67cd074ad4e70c2/system.journal corrupted or uncleanly shut down, renaming and replacing.
+[   15.269524] sd 0:0:0:0: Attached scsi generic sg0 type 0
+[   15.271242] sd 2:0:0:0: Attached scsi generic sg2 type 0
+[   15.272730] sd 3:0:0:0: Attached scsi generic sg3 type 0
+[   15.274556] sd 4:0:0:0: Attached scsi generic sg4 type 0
+[   15.277482] sd 5:0:0:0: Attached scsi generic sg5 type 0
+[   15.278039] sd 6:0:0:0: Attached scsi generic sg6 type 0
+[   15.279363] sd 7:0:0:0: Attached scsi generic sg7 type 0
+[   15.280991] sd 8:0:0:0: Attached scsi generic sg8 type 0
+[   15.284291] sd 9:0:0:0: Attached scsi generic sg9 type 0
+[   16.415260] EXT4-fs (dm-1): mounted filesystem 9e98e1d8-db89-48f7-b66c-c461b7fe726e r/w with ordered data mode. Quota mode: none.
+[   16.455154] EXT4-fs (dm-0): mounted filesystem ef244f11-a03c-41c9-9f04-c4e0fcd78df0 r/w with ordered data mode. Quota mode: none.
+[   16.609030] Adding 1046524k swap on /dev/sdb5.  Priority:-2 extents:1 across:1046524k 
+[   57.718879] systemd-journald[318]: Time jumped backwards, rotating.
+[  213.635590] Modules linked in: cfg80211 rfkill 8021q garp stp mrp llc snd_hda_codec_idt snd_hda_codec_generic intel_rapl_msr intel_rapl_common snd_hda_intel crct10dif_pclmul ghash_clmulni_intel snd_intel_dspcfg sha512_ssse3 snd_intel_sdw_acpi sha256_ssse3 snd_hda_codec sha1_ssse3 vboxvideo aesni_intel snd_hda_core drm_vram_helper drm_ttm_helper snd_hwdep binfmt_misc ttm snd_pcm gf128mul snd_timer crypto_simd vga16fb cryptd pcspkr snd vgastate drm_kms_helper soundcore vboxguest button ac joydev evdev sg drm efi_pstore configfs nfnetlink vsock_loopback vmw_vsock_virtio_transport_common vmw_vsock_vmci_transport vsock vmw_vmci ip_tables x_tables autofs4 ext4 crc16 mbcache jbd2 crc32c_generic dm_mod hid_generic sr_mod cdrom sd_mod usbhid hid ahci libahci xhci_pci libata xhci_hcd crc32_pclmul psmouse scsi_mod crc32c_intel scsi_common video usbcore serio_raw i2c_piix4 usb_common i2c_smbus wmi battery e1000
+[  213.635829] CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Not tainted 6.12.107+deb13-amd64 #1  Debian 6.12.107-1
+  PV         VG   Fmt  Attr PSize  PFree   
+  /dev/sdc1  gr01 lvm2 a--  <2.00g       0 
+  /dev/sdd1  gr01 lvm2 a--  <2.00g       0 
+  /dev/sde1  gr02 lvm2 a--  <2.00g       0 
+  /dev/sdf1  gr03 lvm2 a--  <2.00g 1016.00m
+  /dev/sdh1  gr02 lvm2 a--  <2.00g       0 
+  /dev/sdi1  gr01 lvm2 a--  <2.00g   <1.99g
+  [unknown]  gr03 lvm2 a-m  <2.00g 1016.00m
+  VG   #PV #LV #SN Attr   VSize  VFree 
+  gr01   3   1   0 wz--n- <5.99g <1.99g
+  gr02   2   1   0 wz--n-  3.99g     0 
+  gr03   2   1   0 wz-pn-  3.99g  1.98g
+  LV                   VG   Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert Devices                                    
+  lv_linear            gr01 -wi-ao---- 4.00g                                                     /dev/sdc1(0)                               
+  lv_linear            gr01 -wi-ao---- 4.00g                                                     /dev/sdd1(0)                               
+  lv_linear            gr01 -wi-ao---- 4.00g                                                     /dev/sdi1(0)                               
+  lv_stripe            gr02 -wi-ao---- 3.99g                                                     /dev/sde1(0),/dev/sdh1(0)                  
+  lv_mirror            gr03 rwi---r-p- 1.00g                                                     lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  [lv_mirror_rimage_0] gr03 Iwi---r--- 1.00g                                                     /dev/sdf1(1)                               
+  [lv_mirror_rimage_1] gr03 Iwi---r-p- 1.00g                                                     [unknown](1)                               
+  [lv_mirror_rmeta_0]  gr03 ewi---r--- 4.00m                                                     /dev/sdf1(0)                               
+  [lv_mirror_rmeta_1]  gr03 ewi---r-p- 4.00m                                                     [unknown](0)                               
+data in mirror
+
+plot B
+Sat Dec  5 09:36:40 PM MSK 2026
+Sat Dec  5 09:36:43 PM MSK 2026
+Sat Dec  5 09:36:46 PM MSK 2026
+Sat Dec  5 09:36:49 PM MSK 2026
+Sat Dec  5 09:36:52 PM MSK 2026
+Sat Dec  5 09:36:55 PM MSK 2026
+Sat Dec  5 09:36:58 PM MSK 2026
+Sat Dec  5 09:37:01 PM MSK 2026
+Sat Dec  5 09:37:04 PM MSK 2026
+Sat Dec  5 09:37:07 PM MSK 2026
+Sat Dec  5 09:37:10 PM MSK 2026
+Sat Dec  5 09:37:13 PM MSK 2026
+  49 /mnt/snap/live.txt
+  77 /mnt/vol1/live.txt
+ 126 total
+--- /mnt/snap/live.txt	2026-12-05 21:38:37.536188841 +0300
++++ /mnt/vol1/live.txt	2026-12-05 21:40:01.723043055 +0300
+@@ -47,3 +47,31 @@
+ Sat Dec  5 09:38:31 PM MSK 2026
+ Sat Dec  5 09:38:34 PM MSK 2026
+ Sat Dec  5 09:38:37 PM MSK 2026
++Sat Dec  5 09:38:40 PM MSK 2026
++Sat Dec  5 09:38:43 PM MSK 2026
++Sat Dec  5 09:38:46 PM MSK 2026
++Sat Dec  5 09:38:49 PM MSK 2026
++Sat Dec  5 09:38:52 PM MSK 2026
++Sat Dec  5 09:38:55 PM MSK 2026
++Sat Dec  5 09:38:58 PM MSK 2026
++Sat Dec  5 09:39:01 PM MSK 2026
++Sat Dec  5 09:39:04 PM MSK 2026
++Sat Dec  5 09:39:07 PM MSK 2026
++Sat Dec  5 09:39:10 PM MSK 2026
++Sat Dec  5 09:39:13 PM MSK 2026
++Sat Dec  5 09:39:16 PM MSK 2026
++Sat Dec  5 09:39:19 PM MSK 2026
++Sat Dec  5 09:39:22 PM MSK 2026
++Sat Dec  5 09:39:25 PM MSK 2026
++Sat Dec  5 09:39:28 PM MSK 2026
++Sat Dec  5 09:39:31 PM MSK 2026
++Sat Dec  5 09:39:34 PM MSK 2026
++Sat Dec  5 09:39:37 PM MSK 2026
++Sat Dec  5 09:39:40 PM MSK 2026
++Sat Dec  5 09:39:43 PM MSK 2026
++Sat Dec  5 09:39:46 PM MSK 2026
++Sat Dec  5 09:39:49 PM MSK 2026
++Sat Dec  5 09:39:52 PM MSK 2026
++Sat Dec  5 09:39:55 PM MSK 2026
++Sat Dec  5 09:39:58 PM MSK 2026
++Sat Dec  5 09:40:01 PM MSK 2026
