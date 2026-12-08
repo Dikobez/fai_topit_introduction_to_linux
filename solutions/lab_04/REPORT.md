@@ -193,6 +193,7 @@ Filesystem      Size  Used Avail Use% Mounted on
 
 #### 4.1
 <img width="1120" height="526" alt="image" src="https://github.com/user-attachments/assets/d16183e2-4197-4d36-b47f-8a61b2d1ba04" />
+
 ```
 NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
 sda      8:0    0   80G  0 disk 
@@ -332,9 +333,6 @@ Filesystem                  Size  Used Avail Use% Mounted on
 
 #### 5.1
 <img width="922" height="459" alt="image" src="https://github.com/user-attachments/assets/d9a4f88d-67bd-43f4-835a-e8e0c5011458" />
-
-
-#### 5.2
 
 #### 5.3
 двойной вывод из-за проверки монтирования томов
