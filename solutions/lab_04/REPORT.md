@@ -29,7 +29,7 @@ sr0     11:0    1 1024M  1 rom
 
 <img width="640" height="112" alt="image" src="https://github.com/user-attachments/assets/0074cfb3-1e09-4e35-b6fe-edaf1311eb2b" />
 
-step 1.3
+#### step 1.3
 ```
 NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
 sda      8:0    0   80G  0 disk 
@@ -51,14 +51,14 @@ Device     Start     End Sectors Size Type
 /dev/sdb1   2048 2099199 2097152   1G Linux filesystem
 ```
 
-step 1.4
+#### step 1.4
 ```
 /dev/sdb1: UUID="8d1fff46-46c4-41f6-963a-877fc9cfd117" BLOCK_SIZE="4096" TYPE="ext4" PARTUUID="c2a866f0-b10a-4d0a-b584-033a6835f7a1"
 TARGET     SOURCE    FSTYPE OPTIONS
 /mnt/disk1 /dev/sdb1 ext4   rw,relatime
 ```
 
-step 1.5
+#### step 1.5
 ```
 Filesystem      Size  Used Avail Use% Mounted on
 udev            463M     0  463M   0% /dev
@@ -76,12 +76,12 @@ tmpfs            97M  8.0K   97M   1% /run/user/0
 
 ### **Часть 2. Получение информации и изменение параметров файловой системы**
 
-step 2.1
+#### step 2.1
 ```
 /dev/sda1
 ```
 
-step 2.2
+#### step 2.2
 ```
 Filesystem magic number:  0xEF53
 Filesystem state:         clean
@@ -95,7 +95,7 @@ Mount count:              27
 Block size:               4096
 ```
 
-step 2.3
+#### step 2.3
 ```
 Filesystem      Inodes IUsed   IFree IUse% Mounted on
 /dev/sda1      5177344 59349 5117995    2% /
@@ -103,7 +103,7 @@ Filesystem      Size  Used Avail Use% Mounted on
 /dev/sda1        78G  5.0G   69G   7% /
 ```
 
-step 2.4
+#### step 2.4
 ```
 Block count:              262144
 Reserved block count:     13107
@@ -125,7 +125,7 @@ Reserved blocks gid:      0 (group root)
 #### 3.3
 <img width="720" height="822" alt="image" src="https://github.com/user-attachments/assets/2d797a70-6e63-4287-9246-572efc21110a" />
 
-step 3.1
+#### step 3.1
 ```
 Disk /dev/sdb: 2 GiB, 2147483648 bytes, 4194304 sectors
 Disk model: VBOX HARDDISK   
@@ -150,7 +150,7 @@ tmpfs           1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
 tmpfs            97M  8.0K   97M   1% /run/user/0
 ```
 
-step 3.2
+#### step 3.2
 ```
 Disk /dev/sdb: 2 GiB, 2147483648 bytes, 4194304 sectors
 Disk model: VBOX HARDDISK   
@@ -164,7 +164,7 @@ Device     Start     End Sectors Size Type
 /dev/sdb1   2048 4192255 4190208   2G Linux filesystem
 ```
 
-step 3.3
+#### step 3.3
 ```
 e2fsck 1.47.2 (1-Jan-2025)
 Pass 1: Checking inodes, blocks, and sizes
@@ -175,14 +175,14 @@ Pass 5: Checking group summary information
 /dev/sdb1: 13/65536 files (0.0% non-contiguous), 13020/262144 blocks
 ```
 
-step 3.4
+#### step 3.4
 ```
 resize2fs 1.47.2 (1-Jan-2025)
 Resizing the filesystem on /dev/sdb1 to 523776 (4k) blocks.
 The filesystem on /dev/sdb1 is now 523776 (4k) blocks long.
 ```
 
-step 3.5
+#### step 3.5
 ```
 message from part 1
 Filesystem      Size  Used Avail Use% Mounted on
