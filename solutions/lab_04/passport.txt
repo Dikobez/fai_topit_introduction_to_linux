@@ -1,0 +1,10 @@
+===host info===
+Mon Dec  7 08:18:39 PM MSK 2026
+debian-pc
+===credits===
+myuser
+myuser   sshd         2026-12-07 18:15 (10.0.2.2)
+===path===
+/home/myuser/shared/v4
+PASSPORT
+script_passport_v4.sh
