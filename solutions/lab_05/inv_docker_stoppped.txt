@@ -1,0 +1,199 @@
+=== ОТЧЁТ: инвентаризация и аудит безопасности (формат v5) ===
+Дата формирования: Sat Dec 12 05:33:37 PM MSK 2026
+Запустил: root (права: root)
+
+=== kernel info ===
+6.12.107+deb13-amd64
+x86_64
+
+=== os version ===
+DEBIAN_VERSION_FULL=13.7
+
+=== cpu model ===
+Model name:                              AMD Ryzen 5 7430U with Radeon Graphics
+
+=== frequency ===
+cpu MHz		: 2295.628
+cpu MHz		: 2295.628
+
+=== core number ===
+CPU(s):                                  2
+
+=== cpu cache ===
+L1d cache:                               64 KiB (2 instances)
+L1i cache:                               64 KiB (2 instances)
+L2 cache:                                1 MiB (2 instances)
+L3 cache:                                32 MiB (2 instances)
+
+=== memory ===
+               total        used        free      shared  buff/cache   available
+Mem:           967Mi       757Mi       118Mi        24Ki       243Mi       210Mi
+Swap:          1.0Gi        39Mi       982Mi
+
+=== baseboard ===
+	Manufacturer: Oracle Corporation
+	Product Name: VirtualBox
+
+=== bios ===
+	Vendor: innotek GmbH
+	Version: VirtualBox
+	Release Date: 12/01/2006
+
+=== pci ===
+00:00.0 Host bridge: Intel Corporation 440FX - 82441FX PMC [Natoma] (rev 02)
+00:01.0 ISA bridge: Intel Corporation 82371SB PIIX3 ISA [Natoma/Triton II]
+00:02.0 VGA compatible controller: InnoTek Systemberatung GmbH VirtualBox Graphics Adapter
+00:03.0 Ethernet controller: Intel Corporation 82540EM Gigabit Ethernet Controller (rev 02)
+00:04.0 System peripheral: InnoTek Systemberatung GmbH VirtualBox Guest Service
+00:05.0 Audio device: Intel Corporation 82801FB/FBM/FR/FW/FRW (ICH6 Family) High Definition Audio Controller (rev 01)
+00:07.0 Bridge: Intel Corporation 82371AB/EB/MB PIIX4 ACPI (rev 08)
+00:0c.0 USB controller: Intel Corporation 7 Series/C210 Series Chipset Family USB xHCI Host Controller
+00:0d.0 SATA controller: Intel Corporation 82801HM/HEM (ICH8M/ICH8M-E) SATA Controller [AHCI mode] (rev 02)
+
+=== Пользователи ===
+Пользователь: root (UID 0)
+  группы: root
+  последний вход: root             pts/0                                               Sat Dec 12 17:32:32 +0300 2026
+  последняя смена пароля: Nov 15, 2026
+
+Пользователь: nobody (UID 65534)
+  группы: nogroup
+  последний вход: нет данных
+  последняя смена пароля: Sep 16, 2026
+
+Пользователь: myuser (UID 1000)
+  группы: myuser cdrom floppy sudo audio dip video plugdev users netdev bluetooth sharegroup
+  последний вход: myuser           ssh      10.0.2.2                                   Sat Dec 12 20:29:58 +0300 2026
+  последняя смена пароля: Sep 16, 2026
+
+Пользователь: bdk-1 (UID 1001)
+  группы: bdk-1 sudo users sharegroup
+  последний вход: bdk-1            pts/1                                               Sat Dec  5 13:35:59 +0300 2026
+  последняя смена пароля: Oct 29, 2026
+
+Пользователь: u1 (UID 1002)
+  группы: u1 users project
+  последний вход: u1               tty1                                                Wed Nov 25 15:22:21 +0300 2026
+  последняя смена пароля: Nov 12, 2026
+
+Пользователь: u2 (UID 1003)
+  группы: u2 users project
+  последний вход: нет данных
+  последняя смена пароля: Nov 15, 2026
+
+Пользователь: u3 (UID 1004)
+  группы: u3 users project
+  последний вход: нет данных
+  последняя смена пароля: Nov 12, 2026
+
+Пользователь: u4 (UID 1005)
+  группы: u4 users readers sharegroup
+  последний вход: u4               pts/0                                               Mon Nov 23 23:18:17 +0300 2026
+  последняя смена пароля: Nov 12, 2026
+
+Пользователь: u5 (UID 1006)
+  группы: u5 users readers
+  последний вход: нет данных
+  последняя смена пароля: Nov 12, 2026
+
+
+=== Параметры sshd (эффективные значения) ===
+permitrootlogin = no (задан в конфигурации)
+port = 22 (по умолчанию)
+logingracetime = 30 (задан в конфигурации)
+maxauthtries = 2 (задан в конфигурации)
+passwordauthentication = no (задан в конфигурации)
+pubkeyauthentication = yes (задан в конфигурации)
+
+=== Топ-5 процессов по использованию памяти ===
+    PID    PPID USER     %MEM COMMAND
+   1330    1294 myuser   34.2 MainThread
+   1294    1290 myuser    7.9 MainThread
+   1489    1330 myuser    7.1 MainThread
+   1347    1294 myuser    5.5 MainThread
+   1318    1294 myuser    4.0 MainThread
+
+=== Подозрительные учётные записи ===
+Пользователи с пустым паролем: не обнаружено
+Пользователи с UID 0 кроме root: не обнаружено
+
+=== Файлы с suid в /usr/bin и /usr/sbin ===
+/usr/bin/chfn
+/usr/bin/newgrp
+/usr/bin/passwd
+/usr/bin/chsh
+/usr/bin/umount
+/usr/bin/gpasswd
+/usr/bin/su
+/usr/bin/mount
+/usr/bin/sudo
+
+=== Диски ===
+DISK | SIZE | SECTOR_SIZE | SECTORS | MODEL
+/dev/sda | 80G | 512 | 167772160 | VBOX HARDDISK
+/dev/sdb | 2G | 512 | 4194304 | VBOX HARDDISK
+/dev/sdc | 2G | 512 | 4194304 | VBOX HARDDISK
+/dev/sdd | 2G | 512 | 4194304 | VBOX HARDDISK
+/dev/sde | 2G | 512 | 4194304 | VBOX HARDDISK
+/dev/sdf | 2G | 512 | 4194304 | VBOX HARDDISK
+/dev/sdg | 2G | 512 | 4194304 | VBOX HARDDISK
+/dev/sdh | 2G | 512 | 4194304 | VBOX HARDDISK
+/dev/sdi | 2G | 512 | 4194304 | VBOX HARDDISK
+/dev/sr0 | 1024M | — | — | VBOX CD-ROM
+
+=== Разделы ===
+PART | DISK | SIZE | PTTYPE | PARTUUID
+/dev/sda1 | /dev/sda | 79G | dos | 6fad3a06-01
+/dev/sda2 | /dev/sda | 1K | dos | 6fad3a06-02
+/dev/sda5 | /dev/sda | 1022M | dos | 6fad3a06-05
+/dev/sdb1 | /dev/sdb | 2G | gpt | 56271982-1f9b-4dba-805e-8c1a108759ab
+/dev/sdc1 | /dev/sdc | 2G | gpt | 6acf68d0-e3af-4b5e-b3dc-d511e7773db0
+/dev/sdd1 | /dev/sdd | 2G | gpt | ebcdf538-3a1e-496b-8dc4-ca4b4f8c6b21
+/dev/sde1 | /dev/sde | 2G | gpt | 8707edd5-c083-48f8-955d-c7afa805e520
+/dev/sdf1 | /dev/sdf | 2G | gpt | 271771cb-be70-4fa8-a222-9f8ca5592e11
+/dev/sdg1 | /dev/sdg | 2G | gpt | 321e3535-7627-4585-beb3-cf1e29e338d5
+/dev/sdh1 | /dev/sdh | 2G | gpt | 09cf5744-e666-4e91-a2ee-42b2aa4b1f56
+/dev/sdi1 | /dev/sdi | 2G | gpt | 2bb23a9f-4122-4288-a54d-edba2ed57040
+
+=== Файловые системы ===
+DEVICE | FSTYPE | UUID | LABEL | SIZE | USED | USE%
+/dev/sda1 | ext4 | cc3c769a-aa8e-407a-999d-e8141c2f9c15 | — | / | 78G | 8.3G
+/dev/mapper/gr03-lv_mirror | ext4 | 36c16432-902c-4f07-bf5f-6f515f63b2d3 | — | /mnt/vol3 | 974M | 284K
+/dev/mapper/gr01-lv_linear | ext4 | 9e98e1d8-db89-48f7-b66c-c461b7fe726e | — | /mnt/vol1 | 3.9G | 800K
+/dev/mapper/gr02-lv_stripe | ext4 | ef244f11-a03c-41c9-9f04-c4e0fcd78df0 | — | /mnt/vol2 | 3.9G | 1.1M
+
+=== Точки монтирования ===
+SOURCE | TARGET | FSTYPE | OPTIONS | FSTAB_STATUS
+/dev/sda1 | / | ext4 | rw,relatime,errors=remount-ro | mounted
+/dev/mapper/gr03-lv_mirror | /mnt/vol3 | ext4 | rw,relatime | mounted
+/dev/mapper/gr01-lv_linear | /mnt/vol1 | ext4 | rw,relatime | mounted
+/dev/mapper/gr02-lv_stripe | /mnt/vol2 | ext4 | rw,relatime,stripe=32 | mounted
+binfmt_misc | /proc/sys/fs/binfmt_misc | binfmt_misc | rw,nosuid,nodev,noexec,relatime | mounted
+/dev/sr0 | /media/cdrom0 | — | — | not_mounted (in /etc/fstab)
+
+=== LVM ===
+--- PV ---
+  /dev/sdc1  gr01 <2.00g       0 
+  /dev/sdd1  gr01 <2.00g       0 
+  /dev/sde1  gr02 <2.00g       0 
+  /dev/sdf1  gr02 <2.00g       0 
+  /dev/sdg1  gr03 <2.00g 1016.00m
+  /dev/sdh1  gr03 <2.00g 1016.00m
+  /dev/sdi1  gr01 <2.00g   <1.99g
+--- VG ---
+  gr01   3   1 <5.99g <1.99g
+  gr02   2   1  3.99g     0 
+  gr03   2   1  3.99g  1.98g
+--- LV ---
+  lv_linear            gr01 4.00g linear  /dev/sdc1(0)                               
+  lv_linear            gr01 4.00g linear  /dev/sdd1(0)                               
+  lv_linear            gr01 4.00g linear  /dev/sdi1(0)                               
+  lv_stripe            gr02 3.99g striped /dev/sde1(0),/dev/sdf1(0)                  
+  lv_mirror            gr03 1.00g raid1   lv_mirror_rimage_0(0),lv_mirror_rimage_1(0)
+  [lv_mirror_rimage_0] gr03 1.00g linear  /dev/sdg1(1)                               
+  [lv_mirror_rimage_1] gr03 1.00g linear  /dev/sdh1(1)                               
+  [lv_mirror_rmeta_0]  gr03 4.00m linear  /dev/sdg1(0)                               
+  [lv_mirror_rmeta_1]  gr03 4.00m linear  /dev/sdh1(0)                               
+
+=== Docker ===
+Docker установлен, служба не запущена

@@ -1,0 +1,579 @@
+5 lab
+
+part 1
+
+step 5
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
+Client: Docker Engine - Community
+ Version:           29.10.2
+ API version:       1.57
+ Go version:        go1.27.5
+ Git commit:        57d3ebd
+ Built:             Thu Dec 10 20:26:19 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.10.2
+  API version:      1.57 (minimum version 1.40)
+  Go version:       go1.27.5
+  Git commit:       d47b472
+  Built:            Thu Dec 10 20:26:11 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.3
+  GitCommit:        4c315d1b6e22360ebab31214e9e4302f503988df
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+Client: Docker Engine - Community
+ Version:    29.10.2
+ Context:    default
+ Debug Mode: false
+ Plugins:
+  buildx: Docker Buildx (Docker Inc.)
+    Version:  v0.39.1
+    Path:     /usr/libexec/docker/cli-plugins/docker-buildx
+  compose: Docker Compose (Docker Inc.)
+    Version:  v5.8.1
+    Path:     /usr/libexec/docker/cli-plugins/docker-compose
+
+Server:
+ Containers: 1
+  Running: 0
+  Paused: 0
+  Stopped: 1
+ Images: 1
+ Server Version: 29.10.2
+ Storage Driver: overlayfs
+  driver-type: io.containerd.snapshotter.v1
+ Logging Driver: json-file
+ Cgroup Driver: systemd
+ Cgroup Version: 2
+ Plugins:
+  Volume: local
+  Network: bridge host ipvlan macvlan null overlay
+  Log: awslogs fluentd gcplogs gelf journald json-file local splunk syslog
+ CDI spec directories:
+  /etc/cdi
+  /var/run/cdi
+ Swarm: inactive
+ Runtimes: io.containerd.runc.v2 runc
+ Default Runtime: runc
+ Init Binary: docker-init
+ containerd version: 4c315d1b6e22360ebab31214e9e4302f503988df
+ runc version: v1.5.3-0-g46365c62
+ init version: de40ad0
+ Security Options:
+  apparmor
+   Profile: default
+  seccomp
+   Profile: builtin
+  cgroupns
+ Kernel Version: 6.12.107+deb13-amd64
+ Operating System: Debian GNU/Linux 13 (trixie)
+ OSType: linux
+ Architecture: x86_64
+ CPUs: 2
+ Total Memory: 967.2MiB
+ Name: debian-pc
+ ID: f5ab0dc4-8184-42e0-a9c3-9f427b69a95f
+ Docker Root Dir: /var/lib/docker
+ Debug Mode: false
+ Experimental: false
+ Insecure Registries:
+  127.0.0.0/8
+  ::1/128
+ Live Restore Enabled: false
+ Firewall Backend: iptables
+  EnableUserlandProxy: true
+  UserlandProxyPath: /usr/bin/docker-proxy
+
+
+
+part 2
+
+step 1
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest   8c1bdbe92e92       25.9kB         9.49kB   U    
+nginx:latest         de707b1306d4        255MB         69.8MB        
+ubuntu:latest        a8417def3fc3        163MB         45.9MB        
+
+step 6
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O         PIDS
+2c17d5cbae01   web3      0.00%     5.27MiB / 256MiB      2.06%     1.22kB / 126B   2.08MB / 12.3kB   3
+b068f4447a63   web2      0.00%     5.293MiB / 967.2MiB   0.55%     1.73kB / 126B   2.49MB / 16.4kB   3
+            "Memory": 268435456,
+            "NanoCpus": 500000000,
+                    "IPAddress": "172.17.0.3",
+
+step 7
+
+
+part 3
+CONTAINER ID   IMAGE     COMMAND       CREATED         STATUS         PORTS     NAMES
+6a31c5b38124   ubuntu    "/bin/bash"   3 minutes ago   Up 3 minutes             base
+C /usr
+C /usr/bin
+A /usr/bin/editor
+A /usr/bin/nano
+A /usr/bin/rnano
+A /usr/bin/pico
+C /usr/share
+C /usr/share/lintian
+C /usr/share/lintian/overrides
+A /usr/share/lintian/overrides/nano
+A /usr/share/nano
+A /usr/share/nano/asm.nanorc
+A /usr/share/nano/html.nanorc
+A /usr/share/nano/java.nanorc
+A /usr/share/nano/patch.nanorc
+A /usr/share/nano/perl.nanorc
+A /usr/share/nano/tex.nanorc
+A /usr/share/nano/cmake.nanorc
+A /usr/share/nano/objc.nanorc
+A /usr/share/nano/ruby.nanorc
+IMAGE                   ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest      8c1bdbe92e92       25.9kB         9.49kB        
+my_ubuntu_nano:latest   c698fbfc4fb5        240MB         75.6MB        
+nginx:latest            de707b1306d4        255MB         69.8MB        
+ubuntu:latest           a8417def3fc3        163MB         45.9MB   U    
+IMAGE          CREATED              CREATED BY                                      SIZE      COMMENT
+c698fbfc4fb5   About a minute ago   /bin/bash                                       47.6MB    
+a8417def3fc3   2 weeks ago          umoci raw add-layer --image /home/buildd/roc…   12.3kB    Add rock control metadata
+<missing>      2 weeks ago          umoci config --image /home/buildd/rockcraft-…   0B        Set annotations
+<missing>      2 weeks ago          umoci config --image /home/buildd/rockcraft-…   0B        Set labels
+<missing>      2 weeks ago          umoci config --image /home/buildd/rockcraft-…   0B        Set default PATH for bare-based rock
+<missing>      2 weeks ago          umoci config --image /home/buildd/rockcraft-…   0B        Set default commands
+<missing>      2 weeks ago          umoci config --image /home/buildd/rockcraft-…   0B        Set entrypoint
+<missing>      2 weeks ago          umoci raw add-layer --image /home/buildd/roc…   117MB     
+
+step 3.7
+my-ubuntu:1.0           6ea03906a04f        119MB         30.1MB        
+my_ubuntu_nano:latest   c698fbfc4fb5        240MB         75.6MB        
+IMAGE          CREATED          CREATED BY                                      SIZE      COMMENT
+c698fbfc4fb5   29 minutes ago   /bin/bash                                       47.6MB    
+a8417def3fc3   2 weeks ago      umoci raw add-layer --image /home/buildd/roc…   12.3kB    Add rock control metadata
+<missing>      2 weeks ago      umoci config --image /home/buildd/rockcraft-…   0B        Set annotations
+<missing>      2 weeks ago      umoci config --image /home/buildd/rockcraft-…   0B        Set labels
+<missing>      2 weeks ago      umoci config --image /home/buildd/rockcraft-…   0B        Set default PATH for bare-based rock
+<missing>      2 weeks ago      umoci config --image /home/buildd/rockcraft-…   0B        Set default commands
+<missing>      2 weeks ago      umoci config --image /home/buildd/rockcraft-…   0B        Set entrypoint
+<missing>      2 weeks ago      umoci raw add-layer --image /home/buildd/roc…   117MB     
+IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
+6ea03906a04f   6 minutes ago   CMD ["/bin/bash"]                               0B        buildkit.dockerfile.v0
+<missing>      6 minutes ago   RUN /bin/sh -c apt-get update && apt-get ins…   1.33MB    buildkit.dockerfile.v0
+<missing>      2 weeks ago     /bin/sh -c #(nop)  CMD ["/bin/bash"]            0B        
+<missing>      2 weeks ago     /bin/sh -c #(nop) ADD file:99999b0090aa60eb3…   87.7MB    
+<missing>      2 weeks ago     /bin/sh -c #(nop)  LABEL org.opencontainers.…   0B        
+<missing>      2 weeks ago     /bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH     0B        
+<missing>      2 weeks ago     /bin/sh -c #(nop)  ARG RELEASE                  0B        
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest   8c1bdbe92e92       25.9kB         9.49kB        
+my-ubuntu:1.0        6ea03906a04f        119MB         30.1MB        
+nginx:latest         de707b1306d4        255MB         69.8MB        
+ubuntu:latest        a8417def3fc3        163MB         45.9MB        
+
+
+part 4
+total 8
+drwxrwxr-x 2 root root  80 Dec 12 14:40 .
+drwxrwxrwt 9 root root 200 Dec 12 14:40 ..
+-rw-r--r-- 1 root root  15 Dec 12 14:40 container.txt
+-rw-rw-r-- 1 root root  10 Dec 12 14:38 host.txt
+DRIVER    VOLUME NAME
+local     my_data
+[
+    {
+        "CreatedAt": "2026-12-12T14:46:36+03:00",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/my_data/_data",
+        "Name": "my_data",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+HTTP/1.1 200 OK
+Server: nginx/1.31.11
+Date: Sat, 12 Dec 2026 12:00:27 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Wed, 02 Dec 2026 17:52:24 GMT
+Connection: keep-alive
+ETag: "6b105ad8-380"
+Accept-Ranges: bytes
+
+PING u2 (172.18.0.3) 56(84) bytes of data.
+64 bytes from u2.my_network (172.18.0.3): icmp_seq=1 ttl=64 time=0.564 ms
+64 bytes from u2.my_network (172.18.0.3): icmp_seq=2 ttl=64 time=0.094 ms
+
+--- u2 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1008ms
+rtt min/avg/max/mdev = 0.094/0.329/0.564/0.235 ms
+NETWORK ID     NAME         DRIVER    SCOPE
+5fe8387ea0e3   bridge       bridge    local
+5be9d3080590   host         host      local
+fcf2132aee0c   my_network   bridge    local
+4302d16e6ea4   none         null      local
+[
+    {
+        "Name": "my_network",
+        "Id": "fcf2132aee0c897dc53dd0e9059b90160cc47538da611bce70abe8b2e9eac094",
+        "Created": "2026-12-12T15:06:41.900679594+03:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {
+            "79b238d30b0eb7c5fd325a1d71aff846ab0ae1652e5e4263db46a65c066190ac": {
+                "Name": "u1",
+                "EndpointID": "eba7adcdf4ec476d190cb7207ed5ce8e9dc1f48235c7396725f4cdedcb15136a",
+                "MacAddress": "7e:7c:8f:8a:36:2d",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            },
+            "f9fa844631fd3926c49251365b6958030dddcbb1897403f90000caafa9af5fc7": {
+                "Name": "u2",
+                "EndpointID": "46c85291e9e65290f8c13528607e656b3f750cf819cc6aa273f07f821eb9fe6c",
+                "MacAddress": "8e:d2:e1:e1:a1:6b",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]
+
+
+part 5
+
+plot A
+IMAGE                         ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest            8c1bdbe92e92       25.9kB         9.49kB        
+my-ubuntu:1.0                 6ea03906a04f        119MB         30.1MB        
+mysql:8.0                     7dcddc01f13b        1.1GB          249MB        
+nginx:latest                  de707b1306d4        255MB         69.8MB        
+ubuntu:latest                 a8417def3fc3        163MB         45.9MB        
+wordpress:6.8-php8.3-apache   30bff39330d1       1.06GB          272MB        
+CONTAINER ID   IMAGE                         COMMAND                  CREATED          STATUS          PORTS                                     NAMES
+9db73f4c68e4   wordpress:6.8-php8.3-apache   "docker-entrypoint.s…"   36 seconds ago   Up 34 seconds   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp   wp_web
+5395ea57ef48   mysql:8.0                     "docker-entrypoint.s…"   5 minutes ago    Up 5 minutes    3306/tcp, 33060/tcp                       wp_db
+CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O        PIDS
+9db73f4c68e4   wp_web    0.01%     78.82MiB / 967.2MiB   8.15%     866B / 126B     139MB / 83.1MB   6
+5395ea57ef48   wp_db     2.02%     24.2MiB / 967.2MiB    2.50%     1.59kB / 126B   102MB / 427MB    37
+HTTP/1.1 302 Found
+Date: Sat, 12 Dec 2026 13:13:22 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+X-Redirect-By: WordPress
+Location: http://localhost:8080/wp-admin/install.php
+Content-Type: text/html; charset=UTF-8
+
+-rw------- 1 root root  94 Dec 12 16:31 db.env
+-rw------- 1 root root 106 Dec 12 16:31 wp.env
+[
+    {
+        "Id": "cdb94252bbe595ddee3e59224659412f92b4b2592ddad11168d6e9643d04c887",
+        "Created": "2026-12-12T13:37:19.476367009Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "mysqld"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 13154,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-12T13:37:19.676840796Z",
+            "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "Image": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+        "ResolvConfPath": "/var/lib/docker/containers/cdb94252bbe595ddee3e59224659412f92b4b2592ddad11168d6e9643d04c887/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/cdb94252bbe595ddee3e59224659412f92b4b2592ddad11168d6e9643d04c887/hostname",
+        "HostsPath": "/var/lib/docker/containers/cdb94252bbe595ddee3e59224659412f92b4b2592ddad11168d6e9643d04c887/hosts",
+        "LogPath": "/var/lib/docker/containers/cdb94252bbe595ddee3e59224659412f92b4b2592ddad11168d6e9643d04c887/cdb94252bbe595ddee3e59224659412f92b4b2592ddad11168d6e9643d04c887-json.log",
+        "Name": "/wp_db",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "docker-default",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "/wp/db_data:/var/lib/mysql"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "wp_net",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                42,
+                91
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 536870912,
+            "NanoCpus": 500000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 1073741824,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "bind",
+                "Source": "/wp/db_data",
+                "Destination": "/var/lib/mysql",
+                "Mode": "",
+                "RW": true,
+                "Propagation": "rprivate"
+            }
+        ],
+        "Config": {
+            "Hostname": "cdb94252bbe5",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "ExposedPorts": {
+                "3306/tcp": {},
+                "33060/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "MYSQL_ROOT_PASSWORD=rootpass",
+                "MYSQL_DATABASE=wordpress",
+                "MYSQL_USER=wpuser",
+                "MYSQL_PASSWORD=wppass",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "GOSU_VERSION=1.19",
+                "MYSQL_MAJOR=8.0",
+                "MYSQL_VERSION=8.0.46-1.el9",
+                "MYSQL_SHELL_VERSION=8.0.46-1.el9"
+            ],
+            "Cmd": [
+                "mysqld"
+            ],
+            "Image": "mysql:8.0",
+            "Volumes": {
+                "/var/lib/mysql": {}
+            },
+            "WorkingDir": "/",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {}
+        },
+        "NetworkSettings": {
+            "SandboxID": "27217e93b9a9a6ee0a4ce560a090417ab620fa501af13800e26b294e8019ed3b",
+            "SandboxKey": "/var/run/docker/netns/27217e93b9a9",
+            "Ports": {
+                "3306/tcp": null,
+                "33060/tcp": null
+            },
+            "Networks": {
+                "wp_net": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": null,
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "338e9f021d429bad508fe3e6a598e3f8cd298119122922b09f35990686927011",
+                    "EndpointID": "779972df90dbc40aed1f4740611ef03fddf7aecf682ec961d8e7fcc80191f44a",
+                    "Gateway": "172.18.0.1",
+                    "IPAddress": "172.18.0.2",
+                    "MacAddress": "a2:86:0d:84:ad:84",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "wp_db",
+                        "cdb94252bbe5"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:62fb722c78b24245ddff1796a0fcee4a49cc5b87e0aaaf20c92d1da9e0a2497b",
+            "size": 3045,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.digest": "sha256:1d2ffec1517ae20383e44e0b1de53fd05aa086c3f18097e903be79865cfae3a9",
+                "org.opencontainers.image.base.name": "oraclelinux:9-slim",
+                "org.opencontainers.image.created": "2026-05-04T22:59:17Z",
+                "org.opencontainers.image.revision": "7cf11d5360282effadb347353d5f82339506b106",
+                "org.opencontainers.image.source": "https://github.com/docker-library/mysql.git#7cf11d5360282effadb347353d5f82339506b106:8.0",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/mysql",
+                "org.opencontainers.image.version": "8.0.46"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]
+CONTAINER ID   IMAGE                         COMMAND                  CREATED          STATUS          PORTS                                     NAMES
+3d1ec37cb01f   wordpress:6.8-php8.3-apache   "docker-entrypoint.s…"   55 seconds ago   Up 55 seconds   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp   wp_web
+cdb94252bbe5   mysql:8.0                     "docker-entrypoint.s…"   56 seconds ago   Up 55 seconds   3306/tcp, 33060/tcp                       wp_db
+HTTP/1.1 200 OK
+Date: Sat, 12 Dec 2026 13:41:03 GMT
+Server: Apache/2.4.65 (Debian)
+X-Powered-By: PHP/8.3.28
+Link: <http://127.0.0.1:8080/index.php?rest_route=/>; rel="https://api.w.org/"
+Content-Type: text/html; charset=UTF-8
+
+CONTAINER ID   IMAGE                         COMMAND                  CREATED         STATUS         PORTS                                     NAMES
+3d1ec37cb01f   wordpress:6.8-php8.3-apache   "docker-entrypoint.s…"   4 minutes ago   Up 4 minutes   0.0.0.0:8080->80/tcp, [::]:8080->80/tcp   wp_web
+cdb94252bbe5   mysql:8.0                     "docker-entrypoint.s…"   4 minutes ago   Up 4 minutes   3306/tcp, 33060/tcp                       wp_db
+/wp_db Mem=536870912 OOMKilled=false

@@ -1,0 +1,11 @@
+===host info===
+Sat Dec 12 05:33:35 PM MSK 2026
+debian-pc
+===credits===
+root
+myuser   sshd         2026-12-12 20:29 (10.0.2.2)
+===path===
+/home/myuser/shared/v5
+PASSPORT
+report_lab5.txt
+script_passport_v5.sh
