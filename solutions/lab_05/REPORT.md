@@ -89,26 +89,89 @@ read -rp "input I AM SURE to delete all the containers: " ans; if [ "$ans" = "I 
 Сначала вы убедитесь, что изменения в контейнере не меняют образ, и зафиксируете их командой commit. Затем соберёте тот же образ из Dockerfile и сравните результаты.
 
 #### 1.  Запустите контейнер ubuntu в фоне (docker run -dit --name base ubuntu). Войдите в него (docker exec -it base bash), установите nano (apt-get update && apt-get install -y nano) и выйдите (exit). Контейнер оставьте работать.
+<img width="808" height="65" alt="image" src="https://github.com/user-attachments/assets/43933da1-269d-4a54-aaa5-7e4bca0176de" />
+
 #### 2.  Выведите изменения контейнера относительно образа: docker diff base. Найдите среди них /usr/bin/nano и объясните значение букв A, C, D. Сохраните вывод (первые 20 строк).
+<img width="750" height="462" alt="image" src="https://github.com/user-attachments/assets/b636f00b-48dd-44cc-a3f5-51800fdbd4ad" />
+
 #### 3.  Запустите **новый** контейнер из исходного образа и проверьте, есть ли в нём nano: docker run --rm ubuntu which nano. Объясните результат: изменился ли образ ubuntu?
+<img width="680" height="45" alt="image" src="https://github.com/user-attachments/assets/c73fef36-a333-4f98-9a5b-2d3fd9fb1176" />
+
+Образ `ubuntu` не изменился, поэтому `nano` там и не обнаружилось, это произошло потому что правки мы добавили только в изменяемый слой контейнера `base`.
+
 #### 4.  Зафиксируйте изменения контейнера как образ: docker commit base my_ubuntu_nano. Проверьте образ в docker images и посмотрите историю слоёв (docker image history my_ubuntu_nano): найдите новый верхний слой.
+<img width="1201" height="395" alt="image" src="https://github.com/user-attachments/assets/3b29d0b4-6e65-4042-b655-3f3d812a1b14" />
+
 #### 5.  Запустите контейнер из нового образа (docker run --rm my_ubuntu_nano which nano) и убедитесь, что nano есть.
 #### 6.  Удалите контейнер base (docker rm -f base) и снова запустите контейнер из my_ubuntu_nano. Объясните, почему nano остался, хотя контейнер удалён.
-#### 7.  Опишите те же изменения в Dockerfile (в отдельном пустом каталоге): базовый образ ubuntu:24.04, установка nano и iputils-ping одной инструкцией RUN, команда по умолчанию /bin/bash.
-#### 8.  Соберите образ: docker build -t my-ubuntu:1.0 . и запустите контейнер из него. Убедитесь, что nano и ping работают.
-#### 9.  Сравните образы my_ubuntu_nano и my-ubuntu:1.0: размеры (docker images) и историю слоёв (docker image history). Запишите, чем они различаются и как можно понять, как образ был получен.
-#### 10.  Удалите образ my_ubuntu_nano (docker rmi) и созданные в этой части контейнеры. Образ my-ubuntu:1.0 оставьте: он понадобится в Части 4.
+<img width="572" height="157" alt="image" src="https://github.com/user-attachments/assets/fead0e0b-c2d5-4455-9a30-fc1502b1d6b6" />
 
+nano остался так как commit сохранил изменнения контейнера в слое нового образа, и после удаления base этот образ остался в локальном хранилище.
+
+#### 7.  Опишите те же изменения в Dockerfile (в отдельном пустом каталоге): базовый образ ubuntu:24.04, установка nano и iputils-ping одной инструкцией RUN, команда по умолчанию /bin/bash.
+Dockerfile:
+```
+FROM ubuntu: 24.04
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        nano \
+        iputils-ping \
+    && rm -rf /var/lib/apt/lists/*
+
+CMD ["/bin/bash"]
+```
+
+<img width="820" height="505" alt="image" src="https://github.com/user-attachments/assets/6fdb0151-acd3-4b5c-99b2-c59dc600d9ed" />
+
+#### 8.  Соберите образ: docker build -t my-ubuntu:1.0 . и запустите контейнер из него. Убедитесь, что nano и ping работают.
+<img width="836" height="507" alt="image" src="https://github.com/user-attachments/assets/dfd6113a-3a53-4983-a6d8-1bc47f20616a" />
+
+#### 9.  Сравните образы my_ubuntu_nano и my-ubuntu:1.0: размеры (docker images) и историю слоёв (docker image history). Запишите, чем они различаются и как можно понять, как образ был получен.
+<img width="1216" height="507" alt="image" src="https://github.com/user-attachments/assets/8239c526-2f12-47bf-9faf-9cb63f8afcca" />
+
+1. размеры образов, при ручной установке пакте в контейнере для `my_unbuntu_nano:lastest` в слой попал кэш `apt`, а при сборке `my-ubuntu:1.0` кэш был очищен в самой инструкции:
+   * mu_ubuntu_nano:lastest - 240 MB
+   * my-ubuntu:1.0 - 119 MB 
+2. история слоев:
+   * `my-ubuntu:1.0` собран через Dockerfile, что и видно в колонке COMMENT, а в CREATED BY видны инструкции из файла сборки
+   * `my_unbuntu_nano:lastest` получен через docker commit, поэтому в CREATED BY указана /bin/bash, а COMMENT - пустая
+
+#### 10.  Удалите образ my_ubuntu_nano (docker rmi) и созданные в этой части контейнеры. Образ my-ubuntu:1.0 оставьте: он понадобится в Части 4.
+<img width="777" height="260" alt="image" src="https://github.com/user-attachments/assets/af8fd9e3-3054-40c5-a7a4-0dc704ee2495" />
+
+Слой образа vs изменяемый слой контейнера: слои образа неизменны (read-only) и шарятся между контейнерами, а контейнер пишет в свой верхний изменяемый слой
+
+Минусы commit: нет воспроизводимости, в образ попадают временные файлы/кеши apt и лишние следы работы в контейнере, размер обычно больше, чем при сборке из Dockerfile
 
 ### **Часть 4. Данные и сеть**
 
 #### 1.  Данные. Запустите контейнер с монтированием каталога хоста: создайте /tmp/realdir с файлом, затем docker run -d --name d1 -v /tmp/realdir:/app ubuntu sleep infinity. Проверьте файл внутри контейнера (docker exec d1 ls /app), создайте файл внутри и убедитесь, что он виден на хосте.
-#### 2.  Том. Создайте именованный том (docker volume create my_data), запустите контейнер d2 с ним (-v my_data:/data), создайте файл в /data, удалите контейнер и запустите новый с тем же томом. Убедитесь, что файл сохранился. Выведите docker volume ls и docker volume inspect my_data (найдите путь на хосте).
-#### 3.  Копирование. Скопируйте файл с хоста в контейнер и обратно командой docker cp.
-#### 4.  Публикация порта. Запустите nginx с публикацией порта: docker run -d --name web -p 8080:80 nginx. Проверьте доступность с ВМ (curl http://localhost:8080) и порт в ss -ltnp. Остановите и удалите контейнер.
-#### 5.  Сеть. Создайте сеть my_network (docker network create). Запустите два контейнера u1 и u2 из образа my-ubuntu:1.0 в этой сети (docker run -dit --name u1 --network my_network my-ubuntu:1.0). Из контейнера u1 проверьте связь с u2 по имени (docker exec u1 ping -c 2 u2). Выведите docker network ls и docker network inspect my_network.
-#### 6.  Удалите контейнеры, том и сеть, созданные в этой части (по именам, а не массовой командой, если на ВМ остались другие нужные контейнеры).
+<img width="832" height="327" alt="image" src="https://github.com/user-attachments/assets/00ae1779-ac6b-45c6-97e1-d5395b958270" />
 
+<img width="807" height="172" alt="image" src="https://github.com/user-attachments/assets/f4a654a5-d75d-4766-a12a-8452942fb6a4" />
+
+
+#### 2.  Том. Создайте именованный том (docker volume create my_data), запустите контейнер d2 с ним (-v my_data:/data), создайте файл в /data, удалите контейнер и запустите новый с тем же томом. Убедитесь, что файл сохранился. Выведите docker volume ls и docker volume inspect my_data (найдите путь на хосте).
+<img width="957" height="705" alt="image" src="https://github.com/user-attachments/assets/c2823dba-4c6d-4faf-85a7-2f61ea90a3ab" />
+
+
+#### 3.  Копирование. Скопируйте файл с хоста в контейнер и обратно командой docker cp.
+<img width="722" height="156" alt="image" src="https://github.com/user-attachments/assets/d52755f4-5008-4411-9b8f-26892fd81a4c" />
+
+
+#### 4.  Публикация порта. Запустите nginx с публикацией порта: docker run -d --name web -p 8080:80 nginx. Проверьте доступность с ВМ (curl http://localhost:8080) и порт в ss -ltnp. Остановите и удалите контейнер.
+<img width="905" height="417" alt="image" src="https://github.com/user-attachments/assets/4ef60a9f-4122-4a03-b6f0-b6244e11d891" />
+
+
+#### 5.  Сеть. Создайте сеть my_network (docker network create). Запустите два контейнера u1 и u2 из образа my-ubuntu:1.0 в этой сети (docker run -dit --name u1 --network my_network my-ubuntu:1.0). Из контейнера u1 проверьте связь с u2 по имени (docker exec u1 ping -c 2 u2). Выведите docker network ls и docker network inspect my_network.
+<img width="1138" height="583" alt="image" src="https://github.com/user-attachments/assets/ce660956-897d-40f8-b350-15d4d1c49509" />
+
+
+#### 6.  Удалите контейнеры, том и сеть, созданные в этой части (по именам, а не массовой командой, если на ВМ остались другие нужные контейнеры).
+<img width="767" height="200" alt="image" src="https://github.com/user-attachments/assets/1a5e7dd1-c548-4d99-a6ce-ad88f2d3dbc7" />
+
+
+Разница между bind mount и именованным томом: bind mount привязывает конкретный путь хоста (удобно для прямого доступа и бэкапов с хоста, но путь зависит от файловой системы хоста), а именованный том создаётся и управляется Docker в /var/lib/docker/volumes/ (переносимее и не привязан к каталогам хоста)
 
 ### **Часть 5. Практика: WordPress и MySQL**
 
