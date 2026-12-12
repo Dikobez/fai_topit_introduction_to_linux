@@ -180,38 +180,71 @@ CMD ["/bin/bash"]
 #### Блок А. Запуск с параметрами в командной строке
 
 #### 1.  Скачайте образы mysql:8.0 и wordpress:6.8-php8.3-apache.
+
 #### 2.  Создайте сеть wp_net.
+
 #### 3.  Создайте на хосте каталоги /wp/db_data и /wp/wp_data.
+
 #### 4.  Запустите контейнер БД wp_db так, чтобы:
    * он был подключён к сети wp_net;
    * каталог /wp/db_data монтировался в /var/lib/mysql;
    * переменными были заданы пароль root, имя БД, имя пользователя и его пароль (MYSQL_ROOT_PASSWORD, MYSQL_DATABASE, MYSQL_USER, MYSQL_PASSWORD).
+<img width="1777" height="137" alt="image" src="https://github.com/user-attachments/assets/663a6ee1-e3ec-4fb2-adaf-d861eaed375f" />
+
+
 #### 5.  Запустите контейнер wp_web так, чтобы:
    * он был подключён к сети wp_net;
    * порт 80 контейнера был опубликован на порт 8080 хоста;
    * каталог /wp/wp_data монтировался в /var/www/html/wp-content;
    * переменными были заданы адрес БД (WORDPRESS_DB_HOST — имя контейнера wp_db), имя БД, пользователь и пароль (WORDPRESS_DB_NAME, WORDPRESS_DB_USER, WORDPRESS_DB_PASSWORD), совпадающие с пунктом 4.
+<img width="1772" height="161" alt="image" src="https://github.com/user-attachments/assets/cde02bf7-b3b4-4176-a3a3-dd6cb4cdbae5" />
+
+   
 #### 6.  Убедитесь, что контейнеры запущены (docker ps), при проблемах — прочитайте логи (docker logs). Выведите статистику ресурсов (docker stats --no-stream).
+
 #### 7.  Проверьте сайт с ВМ (curl -I http://localhost:8080) и из браузера на основном компьютере (http://127.0.0.1:8080). Пройдите первоначальную настройку WordPress и создайте одну запись.
+<img width="827" height="517" alt="image" src="https://github.com/user-attachments/assets/6e66a32b-9b39-4e05-859e-b49fdab05a6a" />
+
+ссылка на запись: http://127.0.0.1:8080/?p=5
 
 #### Блок Б. Пересоздание с ограничениями и файлами конфигурации
 
 #### 1.  Сделайте снимок состояния ВМ.
+
 #### 2.  Остановите и удалите оба контейнера по именам (docker rm -f wp_db wp_web). Каталоги /wp/... остаются на месте.
+<img width="1052" height="277" alt="image" src="https://github.com/user-attachments/assets/8ae0fe11-2a62-4f40-864c-333f0676c073" />
+
+<img width="1012" height="245" alt="image" src="https://github.com/user-attachments/assets/16b375ea-9acb-4fd9-bdd9-118476ae17c2" />
+
+
 #### 3.  Создайте файлы db.env и wp.env с переменными (одна строка — одна переменная, без кавычек) и ограничьте права: chmod 600.
+
+
 #### 4.  Запустите контейнеры заново с теми же сетью и монтированиями, но параметры передавайте через --env-file, а ресурсы ограничьте: для БД --memory=512m --cpus=0.5, для WordPress --memory=512m --cpus=0.5.
+
 #### 5.  Проверьте, что сайт открылся, а запись, созданная в Блоке А, сохранилась. Проверьте ограничения (docker inspect или docker stats).
+<img width="752" height="478" alt="image" src="https://github.com/user-attachments/assets/022d2cae-bdb9-4802-935e-7c8646077ecb" />
+
 
 
 ## **Доработка скрипта инвентаризации**
 
 ### **Часть 6. Раздел «Docker» в скрипте инвентаризации**
 
-#### 1.  Проверка наличия Docker. Если команды docker нет, раздел содержит строку «Docker не установлен», скрипт продолжает работу и завершается с нулевым кодом.
-#### 2.  Если Docker установлен, определите, запущена ли служба (systemctl is-active docker). Если не запущена, выведите «Docker установлен, служба не запущена» и пропустите остальные пункты.
-#### 3.  Версия: клиент и сервер (docker version --format).
-#### 4.  Образы: репозиторий, тег, ID и размер каждого образа (docker images --format).
-#### 5.  Запущенные контейнеры: ID, имя, образ, статус, порты (docker ps --format). Если контейнеров нет, выведите «Запущенных контейнеров нет».
+#### Запуск скрипта в среде без Docker (снимок ВМ до начала выполнения части 1):
+<img width="1167" height="305" alt="image" src="https://github.com/user-attachments/assets/ab159734-7ba3-46ce-9ff6-56d882449831" />
+
+#### Запуск скрипта с запущенными контейнерами из части 5:
+<img width="1117" height="460" alt="image" src="https://github.com/user-attachments/assets/309b4196-7ef8-49a1-a8cb-3b7131e98815" />
+
+
+#### Запуск скрипта, когда Docker остановлен:
+<img width="948" height="196" alt="image" src="https://github.com/user-attachments/assets/7a464e9b-dd3e-479f-b443-df41ac1bef46" />
+
+<img width="768" height="160" alt="image" src="https://github.com/user-attachments/assets/f1c6cb34-5b21-40fe-9f3e-88e79b54094e" />
+
+*временные файлы удалены*
+
 
 
 ### **Вопросы и задания**
