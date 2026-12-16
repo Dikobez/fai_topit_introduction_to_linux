@@ -122,9 +122,6 @@ Reserved blocks gid:      0 (group root)
 
 ### **Часть 3. Изменение размера раздела и файловой системы**
 
-#### 3.3
-<img width="720" height="822" alt="image" src="https://github.com/user-attachments/assets/2d797a70-6e63-4287-9246-572efc21110a" />
-
 #### step 3.1
 ```
 Disk /dev/sdb: 2 GiB, 2147483648 bytes, 4194304 sectors
@@ -165,6 +162,8 @@ Device     Start     End Sectors Size Type
 ```
 
 #### step 3.3
+<img width="720" height="822" alt="image" src="https://github.com/user-attachments/assets/2d797a70-6e63-4287-9246-572efc21110a" />
+
 ```
 e2fsck 1.47.2 (1-Jan-2025)
 Pass 1: Checking inodes, blocks, and sizes
